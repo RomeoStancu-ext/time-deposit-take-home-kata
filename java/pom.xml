@@ -19,6 +19,8 @@
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <springdoc.version>2.6.0</springdoc.version>
+        <!-- Scalability tests are tagged "performance" and skipped by default; run them with -Pperformance. -->
+        <excludedGroups>performance</excludedGroups>
     </properties>
 
     <dependencies>
@@ -70,6 +72,16 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <profiles>
+        <profile>
+            <id>performance</id>
+            <properties>
+                <groups>performance</groups>
+                <excludedGroups>none</excludedGroups>
+            </properties>
+        </profile>
+    </profiles>
 
     <build>
         <plugins>
