@@ -4,6 +4,7 @@ import org.ikigaidigital.TimeDeposit;
 import org.ikigaidigital.application.TimeDepositDetails;
 import org.ikigaidigital.application.Withdrawal;
 import org.ikigaidigital.application.port.TimeDepositRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -27,6 +28,7 @@ public class JdbcTimeDepositRepository implements TimeDepositRepository {
     private final TransactionTemplate transaction;
     private final int batchSize;
 
+    @Autowired
     public JdbcTimeDepositRepository(JdbcTemplate jdbc, PlatformTransactionManager transactionManager) {
         this(jdbc, transactionManager, DEFAULT_BATCH_SIZE);
     }

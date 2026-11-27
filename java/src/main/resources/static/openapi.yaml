@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: XA Bank Time Deposits API
+  version: 1.0.0
+  description: |
+    Contract-first definition of the time deposit API. Exactly two endpoints.
+    Assumption: updating balances is not idempotent; every call applies one more month of interest.
+servers:
+  - url: http://localhost:8080
+paths:
+  /time-deposits:
+    get:
+      operationId: getAllTimeDeposits
+      summary: Retrieve all time deposits
+      description: Deposits ordered by id; withdrawals ordered by date, then id.
+      responses:
+        '200':
+          description: All time deposits.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeDeposit'
+  /time-deposits/update-balances:
+    post:
+      operationId: updateAllBalances
+      summary: Apply one month of interest to every time deposit
+      responses:
+        '204':
+          description: All balances were updated.
+components:
+  schemas:
+    TimeDeposit:
+      type: object
+      required: [id, planType, balance, days, withdrawals]
+      properties:
+        id:
+          type: integer
+          example: 1
+        planType:
+          type: string
+          example: basic
+        balance:
+          type: number
+          format: double
+          example: 12000.00
+        days:
+          type: integer
+          example: 45
+        withdrawals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Withdrawal'
+    Withdrawal:
+      type: object
+      required: [id, amount, date]
+      properties:
+        id:
+          type: integer
+          example: 1
+        amount:
+          type: number
+          format: double
+          example: 200.00
+        date:
+          type: string
+          format: date
+          example: '2024-03-01'
