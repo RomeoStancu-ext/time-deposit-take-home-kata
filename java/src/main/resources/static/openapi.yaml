@@ -29,6 +29,10 @@ paths:
       responses:
         '204':
           description: All balances were updated.
+        '409':
+          description: |
+            Another update is already running. The request is rejected, not queued, so that
+            overlapping calls can never apply the interest twice. Retry once the first call has finished.
 components:
   schemas:
     TimeDeposit:

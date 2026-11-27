@@ -4,8 +4,10 @@ import org.ikigaidigital.TimeDeposit;
 import org.ikigaidigital.application.GetAllTimeDeposits;
 import org.ikigaidigital.application.TimeDepositDetails;
 import org.ikigaidigital.application.UpdateAllBalances;
+import org.ikigaidigital.application.UpdateAlreadyInProgressException;
 import org.ikigaidigital.application.Withdrawal;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -35,6 +37,12 @@ public class TimeDepositController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateBalances() {
         updateAllBalances.execute();
+    }
+
+    // Only one update may run at a time (see JdbcTimeDepositRepository#updateAllBalances).
+    @ExceptionHandler(UpdateAlreadyInProgressException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public void updateAlreadyInProgress() {
     }
 
     // Explicit mapping: domain classes are never serialized directly.
