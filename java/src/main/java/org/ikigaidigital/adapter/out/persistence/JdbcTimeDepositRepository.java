@@ -79,6 +79,12 @@ public class JdbcTimeDepositRepository implements TimeDepositRepository {
      * back the current batch and memory stays bounded. Because a single updater runs at a time
      * and always locks rows in id order, there is no deadlock. Note that the advisory lock holds
      * one pooled connection while batches use another, so the pool needs at least two connections.
+     * The lock is released in a finally block on that same connection; if the process dies,
+     * PostgreSQL releases it when the session closes.
+     *
+     * Known limits: the run is atomic per batch, not as a whole (a failure at batch 200 of 400 leaves
+     * the first 200 committed, and a retry would apply interest to them again), and a concurrent read
+     * can see partially updated balances. Marking each row with the last processed period would fix both.
      */
     @Override
     public void updateAllBalances(Consumer<List<TimeDeposit>> balanceUpdater) {

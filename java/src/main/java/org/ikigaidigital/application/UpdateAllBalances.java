@@ -5,7 +5,8 @@ import org.ikigaidigital.application.port.TimeDepositRepository;
 
 /**
  * Applies one month of interest to every time deposit.
- * Assumption: not idempotent; calling it twice applies the interest twice.
+ * Assumptions: not idempotent (calling it twice applies the interest twice), and not atomic across
+ * the whole run: the repository commits batch by batch, so a mid-run failure leaves earlier batches updated.
  */
 public class UpdateAllBalances {
 

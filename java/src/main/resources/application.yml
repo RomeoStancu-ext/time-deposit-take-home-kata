@@ -3,9 +3,14 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/timedeposits}
     username: ${DB_USER:timedeposits}
     password: ${DB_PASSWORD:timedeposits}
+    hikari:
+      # One connection holds the update's advisory lock for the whole run and the batches use another,
+      # so at least 2 are required; a few more keep GET requests served while an update runs.
+      maximum-pool-size: 10
+      minimum-idle: 2
 
 springdoc:
   # Swagger UI renders the hand-written contract (static/openapi.yaml), not the generated docs.
   swagger-ui:
     url: /openapi.yaml
-    path: /swagger-ui.html
+    path: /docs

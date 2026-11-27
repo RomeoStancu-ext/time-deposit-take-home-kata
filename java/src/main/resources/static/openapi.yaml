@@ -4,7 +4,13 @@ info:
   version: 1.0.0
   description: |
     Contract-first definition of the time deposit API. Exactly two endpoints.
-    Assumption: updating balances is not idempotent; every call applies one more month of interest.
+    Assumptions:
+    - Updating balances is not idempotent; every call applies one more month of interest.
+    - An update runs in one transaction per batch of deposits, not one for the whole run. If it fails
+      midway, the batches already committed stay updated, and calling it again would apply interest
+      to them a second time.
+    - A GET issued while an update is running can see partially updated balances (read committed).
+    - Only one update runs at a time; a concurrent call is answered with 409.
 servers:
   - url: http://localhost:8080
 paths:
